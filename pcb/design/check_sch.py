@@ -8,18 +8,6 @@ t = sexpr.parse(open(path, encoding="utf-8").read())
 libs = {s[1]: s for s in sexpr.find(t, "lib_symbols")[1:]}
 
 
-def lib_pins(lib):
-    out = []
-    for u in sexpr.findall(lib, "symbol"):
-        for p in sexpr.findall(u, "pin"):
-            at = sexpr.find(p, "at")
-            out.append((sexpr.find(p, "number")[1], float(at[1]), float(at[2])))
-    return out
-
-
-parent = {}
-
-
 def f(a):
     while parent.setdefault(a, a) != a:
         parent[a] = parent[parent[a]]

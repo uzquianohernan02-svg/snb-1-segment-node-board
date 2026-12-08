@@ -34,28 +34,6 @@ WIDTH = {"LM5116": 62, "RS485": 44, "LDO_SOT89": 34, "Q_PMOS_GDS": 22, "Q_NMOS_P
          "Screw_Terminal_01x02": 30, "Screw_Terminal_01x03": 30, "SolderJumper_2": 24, "SolderJumper_3": 26,
          "MountingHole": 10}
 
-
-def place():
-    pos = {}
-    for title, y, refs in ROWS:
-        x = 30
-        for r in refs:
-            s = C[r]["sym"]
-            w = WIDTH.get(s, 13)
-            off = 22 if s in ("LM5116", "RS485") else (10 if s.startswith("Screw") else 0)
-            pos[r] = (g(x + off), g(y))
-            x += w
-    return pos
-
-
-def pin_xy(X, Y, p):
-    return g(X + p[3]), g(Y - p[4])
-
-
-def outward(angle):
-    return {0: (-1, 0), 180: (1, 0), 90: (0, 1), 270: (0, -1)}[angle]
-
-
 # ------------------------------------------------------------------ power lib symbols
 def power_symbols():
     t = sexpr.parse(open(POWER_LIB, encoding="utf-8").read())

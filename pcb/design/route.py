@@ -4,31 +4,6 @@ import numpy as np
 import board as B
 from netlist import C
 
-G = 0.1
-NX, NY = int(round(B.BW / G)) + 1, int(round(B.BH / G)) + 1
-MARGIN = 0.035
-VIA, VIA_DRILL = 0.6, 0.3
-LAYERS = ("F", "B")
-BOTTOM_COST = 6.0
-VIA_COST = 30.0
-TURN_COST = 0.6
-
-# routing order: (net, width, extra options)
-ROUTES = [
-    ("SW", 0.3), ("HB", 0.3), ("VCC_L", 0.3), ("HOG", 0.3), ("HO", 0.3), ("LO", 0.3),
-    ("CS", 0.25), ("CSG_K", 0.25), ("DEMB", 0.25), ("SNB", 0.6),
-    ("UVLO", 0.25), ("RT", 0.25), ("EN", 0.25), ("RAMP", 0.25), ("SS", 0.25), ("FB", 0.25), ("COMP", 0.25),
-    ("CZ", 0.25), ("VSNS", 0.25), ("VCC", 0.3), ("VIN", 0.4), ("+12V", 0.5), ("LEDA", 0.25),
-    ("+5V", 0.4), ("RS485_A", 0.3), ("RS485_B", 0.3), ("TERM", 0.3), ("RXO", 0.25), ("DO", 0.3), ("BI", 0.3),
-]
-# Kelvin sense: route U1.13 (CSG) to R11.2 as a dedicated GND track
-VIRTUAL = {"CSG_K": ("GND", [("U1", "13"), ("R11", "2")]),
-           "VCC_L": ("VCC", [("U1", "16"), ("D3", "1"), ("C12", "1")]),
-           "VSNS": ("+12V", [("U1", "10"), ("R8", "1"), ("C19", "1")])}
-GND_VIAS = {("C2", "2"): 2, ("C3", "2"): 2, ("C4", "2"): 2, ("C5", "2"): 2, ("D2", "2"): 2, ("R11", "2"): 3,
-            ("C15", "2"): 2, ("C16", "2"): 2, ("C17", "2"): 2, ("C18", "2"): 2, ("U2", "2"): 2, ("C14", "2"): 2}
-
-
 def grid_xy(i0, j0, i1, j1):
     xs = np.arange(i0, i1 + 1) * G
     ys = np.arange(j0, j1 + 1) * G
