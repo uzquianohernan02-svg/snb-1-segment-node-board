@@ -34,17 +34,6 @@ WIDTH = {"LM5116": 62, "RS485": 44, "LDO_SOT89": 34, "Q_PMOS_GDS": 22, "Q_NMOS_P
          "Screw_Terminal_01x02": 30, "Screw_Terminal_01x03": 30, "SolderJumper_2": 24, "SolderJumper_3": 26,
          "MountingHole": 10}
 
-# ------------------------------------------------------------------ power lib symbols
-def power_symbols():
-    t = sexpr.parse(open(POWER_LIB, encoding="utf-8").read())
-    out = {}
-    for s in sexpr.findall(t, "symbol"):
-        if s[1] in ("GND", "+12V", "+5V", "PWR_FLAG"):
-            s = list(s)
-            s[1] = "power:" + s[1]
-            out[s[1]] = s
-    return out
-
 
 def effects(size=1.27, hide=False, justify=None):
     e = [Sym("effects"), [Sym("font"), [Sym("size"), size, size]]]

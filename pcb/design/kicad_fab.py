@@ -26,17 +26,6 @@ def run(cli, *args):
         sys.exit(f"kicad-cli failed: {' '.join(args)}")
 
 
-def bom(path, refs):
-    groups = {}
-    for ref in refs:
-        p = C[ref]
-        key = (p["value"], p["fp"].split(":", 1)[1], p["mpn"])
-        groups.setdefault(key, []).append(ref)
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["Comment", "Designator", "Footprint", "Manufacturer part (or equivalent)", "Qty"])
-        for (val, fp, mpn), rs in sorted(groups.items(), key=lambda kv: kv[1][0]):
-            w.writerow([val, ",".join(rs), fp, mpn, len(rs)])
 
 
 def pos(src, path, refs):

@@ -16,6 +16,17 @@ def load():
         items.append(B.Item(net, layers, prims, kind, ref=ref, pad=pad, width=width, drill=drill))
     return items, holes
 
+# ------------------------------------------------------------------ power lib symbols
+def power_symbols():
+    t = sexpr.parse(open(POWER_LIB, encoding="utf-8").read())
+    out = {}
+    for s in sexpr.findall(t, "symbol"):
+        if s[1] in ("GND", "+12V", "+5V", "PWR_FLAG"):
+            s = list(s)
+            s[1] = "power:" + s[1]
+            out[s[1]] = s
+    return out
+
 
 def draw_board(c, items, holes, ox, oy, s, layers=("B", "F"), labels=True, netlabels=False, zone=True):
     """Draw at page offset (ox, oy) [points], scale s [points per mm]. Board y is down."""

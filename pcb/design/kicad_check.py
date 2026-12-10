@@ -17,6 +17,17 @@ def find_cli():
     return hits[-1] if hits else None
 
 
+def bom(path, refs):
+    groups = {}
+    for ref in refs:
+        p = C[ref]
+        key = (p["value"], p["fp"].split(":", 1)[1], p["mpn"])
+        groups.setdefault(key, []).append(ref)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Comment", "Designator", "Footprint", "Manufacturer part (or equivalent)", "Qty"])
+        for (val, fp, mpn), rs in sorted(groups.items(), key=lambda kv: kv[1][0]):
+            w.writerow([val, ",".join(rs), fp, mpn, len(rs)])
 def run(cli, *args):
     r = subprocess.run([cli, *args], cwd=KDIR, capture_output=True, text=True)
     if r.returncode not in (0, 5):          # 5 = violations found (with --exit-code-violations)
